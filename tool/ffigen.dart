@@ -6,7 +6,7 @@
 // generates Dart that calls the Objective-C runtime (objc_msgSend) directly.
 // No Swift. No channel. No codec. Needs a Mac with Xcode installed.
 //
-// (Since ffigen 19+ the config is a Dart script like this one.
+// (FFIgen is now configured with a Dart script like this one.
 //  The old ffigen.yaml format is deprecated.)
 //
 // ---------------------------------------------------------------------------
