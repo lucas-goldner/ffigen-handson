@@ -41,5 +41,6 @@ import 'package:pigeon/pigeon.dart';
 )
 @HostApi()
 abstract class BatteryApi {
-  // STEP 2.1 — add:  int getBatteryLevel();
+  // STEP 2.1
+  int getBatteryLevel();
 }

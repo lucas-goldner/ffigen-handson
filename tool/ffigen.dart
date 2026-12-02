@@ -56,7 +56,10 @@ Future<void> main() async {
   final generator = FfiGenerator(
     input: Input(
       entryPoints: [
-        // STEP 3.1 — add the UIDevice.h Uri here.
+        // STEP 3.1
+        Uri.file(
+          '$iosSdkPath/System/Library/Frameworks/UIKit.framework/Headers/UIDevice.h',
+        ),
       ],
       // Parse the headers as iOS (not macOS) code.
       compilerOptions: [
@@ -69,9 +72,15 @@ Future<void> main() async {
     ),
 
     // STEP 3.2
-    // objectiveC: const ObjectiveC(),
+    objectiveC: const ObjectiveC(),
     visitors: [
-      // STEP 3.3 — add a Visitor that includes only UIDevice.
+      // STEP 3.3 — only UIDevice. Everything it references becomes a stub.
+      Visitor(
+        objCInterface: (node) {
+          if (node.name == 'UIDevice') node.isIncluded = true;
+        },
+        enumClass: (node) => node.silenceWarning = true,
+      ),
     ],
 
     output: Output(

@@ -34,17 +34,20 @@
 import Flutter
 import UIKit
 
-// STEP 2.3
-// class PigeonBatteryApiImpl: BatteryApi {
-//   func getBatteryLevel() throws -> Int64 {
-//     // TODO: read UIDevice.current.batteryLevel
-//   }
-// }
+// STEP 2.3 — the compiler enforces this signature (it comes from Pigeon).
+class PigeonBatteryApiImpl: BatteryApi {
+  func getBatteryLevel() throws -> Int64 {
+    let device = UIDevice.current
+    device.isBatteryMonitoringEnabled = true
+    let level = device.batteryLevel  // 0.0–1.0, -1.0 on the Simulator
+    return level < 0 ? -1 : Int64((level * 100).rounded())
+  }
+}
 
 enum PigeonBattery {
   static func register(with registry: FlutterPluginRegistry) {
     // STEP 2.4
-    // guard let registrar = registry.registrar(forPlugin: "PigeonBattery") else { return }
-    // BatteryApiSetup.setUp(binaryMessenger: registrar.messenger(), api: PigeonBatteryApiImpl())
+    guard let registrar = registry.registrar(forPlugin: "PigeonBattery") else { return }
+    BatteryApiSetup.setUp(binaryMessenger: registrar.messenger(), api: PigeonBatteryApiImpl())
   }
 }

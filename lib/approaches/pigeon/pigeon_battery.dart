@@ -34,10 +34,12 @@
 //   }
 // ============================================================================
 
+import 'battery_api.g.dart';
+
 class PigeonBattery {
+  // STEP 2.5 — generated, typed client. No channel names, no casts.
+  final _api = BatteryApi();
+
   /// Battery level in percent (0–100), or -1 if unknown.
-  Future<int> getBatteryLevel() async {
-    // STEP 2.5 — call the generated BatteryApi here.
-    throw UnimplementedError('STEP 2.5: call the Pigeon-generated BatteryApi');
-  }
+  Future<int> getBatteryLevel() => _api.getBatteryLevel();
 }

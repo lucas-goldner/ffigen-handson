@@ -34,12 +34,18 @@
 //   Keep the method synchronous (returns int, not Future<int>).
 // ============================================================================
 
+import 'uikit_bindings.g.dart';
+
 class FfigenBattery {
   /// Battery level in percent (0–100), or -1 if unknown.
   ///
   /// Note the return type: `int`, not `Future<int>`.
   int getBatteryLevel() {
-    // STEP 3.5 — call UIDevice through the generated bindings.
-    throw UnimplementedError('STEP 3.5: call UIDevice via FFIgen bindings');
+    // STEP 3.5 — every line below is one objc_msgSend. No Swift involved.
+    final device = UIDevice.getCurrentDevice(); // [UIDevice currentDevice]
+    device.isBatteryMonitoringEnabled =
+        true; // [device setBatteryMonitoringEnabled:YES]
+    final level = device.batteryLevel; // [device batteryLevel]
+    return level < 0 ? -1 : (level * 100).round();
   }
 }

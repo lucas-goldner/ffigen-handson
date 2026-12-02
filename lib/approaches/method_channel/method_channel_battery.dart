@@ -42,12 +42,16 @@
 //   }
 // ============================================================================
 
+import 'package:flutter/services.dart';
+
 class MethodChannelBattery {
-  // STEP 1.1 — create your MethodChannel here.
+  // STEP 1.1 — the name must match the Swift side exactly.
+  static const _channel = MethodChannel('ffigen_handson/battery');
 
   /// Battery level in percent (0–100), or -1 if unknown.
   Future<int> getBatteryLevel() async {
-    // STEP 1.2 — replace this with an invokeMethod call.
-    throw UnimplementedError('STEP 1.2: call the MethodChannel');
+    // STEP 1.2 — 'getBatteryLevel' is just a string. Typo = runtime error.
+    final level = await _channel.invokeMethod<int>('getBatteryLevel');
+    return level ?? -1;
   }
 }

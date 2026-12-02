@@ -45,11 +45,27 @@ import UIKit
 
 enum MethodChannelBattery {
   static func register(with registry: FlutterPluginRegistry) {
-    // STEP 1.3 — create the FlutterMethodChannel and set a handler here.
+    // STEP 1.3
+    guard let registrar = registry.registrar(forPlugin: "MethodChannelBattery") else { return }
+    let channel = FlutterMethodChannel(
+      name: "ffigen_handson/battery",
+      binaryMessenger: registrar.messenger()
+    )
+    channel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "getBatteryLevel":
+        result(batteryLevel())
+      default:
+        result(FlutterMethodNotImplemented)
+      }
+    }
   }
 
-  // STEP 1.4 — return the battery level in percent, or -1 if unknown.
+  // STEP 1.4
   static func batteryLevel() -> Int {
-    return -1
+    let device = UIDevice.current
+    device.isBatteryMonitoringEnabled = true
+    let level = device.batteryLevel  // 0.0–1.0, -1.0 on the Simulator
+    return level < 0 ? -1 : Int((level * 100).rounded())
   }
 }
